@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-bg: #090b0e;
+  --brand-surface: #14171d;
+  --brand-border: #232830;
+  --brand-accent: #cda56a;
+  --brand-accent-dim: #83663a;
+  --brand-text: #f5f7fa;
+  --brand-text-dim: #9ea4af;
+  --brand-text-muted: #626a76;
+
+  --code-bg: #131417;
+  --code-bar: #17181c;
+  --code-border: #2a2d34;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(205, 165, 106, 0.09), transparent 28%),
+    linear-gradient(180deg, #101216 0%, var(--brand-bg) 100%);
+  color: var(--brand-text);
+  font-family: var(--font-display), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--brand-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-text-muted); }
+
+::selection { background: rgba(208, 176, 114, 0.22); color: var(--brand-text); }
+
+.code-mono,
+.font-mono {
+  font-family: var(--font-mono), monospace;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+.bg-brand-bg {
+  background-color: var(--brand-bg);
+}
+
+.bg-brand-surface {
+  background-color: var(--brand-surface);
+}
+
+.bg-brand-surface\/90 {
+  background-color: rgba(20, 23, 29, 0.92);
+}
+
+.bg-brand-accent\/10 {
+  background-color: rgba(205, 165, 106, 0.1);
+}
+
+.border-brand-border {
+  border-color: var(--brand-border);
+}
+
+.border-brand-text {
+  border-color: var(--brand-text);
+}
+
+.border-brand-accent {
+  border-color: var(--brand-accent);
+}
+
+.border-brand-accent\/70 {
+  border-color: rgba(205, 165, 106, 0.72);
+}
+
+.text-brand-text {
+  color: var(--brand-text);
+}
+
+.text-brand-text-dim {
+  color: var(--brand-text-dim);
+}
+
+.text-brand-text-muted {
+  color: var(--brand-text-muted);
+}
+
+.text-brand-accent {
+  color: var(--brand-accent);
+}
+
+.accent-brand-accent {
+  accent-color: var(--brand-accent);
 }

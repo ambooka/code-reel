@@ -1,25 +1,43 @@
 {
-  "name": "code-real",
+  "name": "code-reel",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "typecheck": "tsc --noEmit",
+    "remotion:compositions": "remotion compositions app/remotion/index.ts",
+    "remotion:studio": "remotion studio app/remotion/index.ts",
+    "remotion:render:reel": "remotion render app/remotion/index.ts StudioReel out/studio-reel.mp4",
+    "remotion:render:codesnap": "remotion render app/remotion/index.ts StudioCodesnap out/studio-codesnap.mp4",
+    "remotion:render:square": "remotion render app/remotion/index.ts StudioSquare out/studio-square.mp4",
+    "remotion:render:landscape": "remotion render app/remotion/index.ts StudioLandscape out/studio-landscape.mp4"
   },
   "dependencies": {
+    "@remotion/cli": "4.0.448",
+    "@remotion/player": "4.0.448",
+    "@remotion/renderer": "4.0.448",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.38.0",
+    "html2canvas": "^1.4.1",
     "next": "16.2.4",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "remotion": "4.0.448",
+    "shiki": "^4.0.2",
+    "tailwind-merge": "^3.5.0",
+    "zustand": "^5.0.12"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^20.19.39",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
+    "prettier": "^3.8.3",
+    "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
